@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "https://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+
+    <package name="default" extends="struts-default">
+
+        <!-- Login -->
+        <action name="login" class="com.training.action.LoginAction">
+            <result name="admin" type="redirectAction">adminDashboard</result>
+            <result name="customer" type="redirectAction">customerDashboard</result>
+            <result name="error">/unauthorized.jsp</result>
+        </action>
+
+        <!-- Admin -->
+        <action name="adminDashboard"
+            class="com.training.action.AdminDashboardAction">
+            <result>/admin.jsp</result>
+        </action>
+
+        <!-- Customer -->
+        <action name="customerDashboard"
+            class="com.training.action.CustomerDashboardAction">
+            <result>/customer.jsp</result>
+        </action>
+
+    </package>
+
+</struts>
