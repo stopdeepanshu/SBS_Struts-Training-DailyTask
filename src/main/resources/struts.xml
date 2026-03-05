@@ -5,27 +5,29 @@
 
 <struts>
 
-    <package name="default" extends="struts-default">
+	<constant name="struts.devMode" value="true" />
 
-        <!-- Login -->
-        <action name="login" class="com.training.action.LoginAction">
-            <result name="admin" type="redirectAction">adminDashboard</result>
-            <result name="customer" type="redirectAction">customerDashboard</result>
-            <result name="error">/unauthorized.jsp</result>
-        </action>
+	<package name="default" extends="struts-default">
 
-        <!-- Admin -->
-        <action name="adminDashboard"
-            class="com.training.action.AdminDashboardAction">
-            <result>/admin.jsp</result>
-        </action>
+		<!-- Login -->
+		<action name="login" class="com.training.action.LoginAction">
+			<result name="admin" type="chain">adminDashboard</result>
+			<result name="customer" type="chain">customerDashboard</result>
+			<result name="error">/unauthorized.jsp</result>
+		</action>
+							 
+		<!-- Admin Dashboard -->
+		<action name="adminDashboard"
+			class="com.training.action.AdminDashboardAction">
+			<result name="success">/admin.jsp</result>
+		</action>
 
-        <!-- Customer -->
-        <action name="customerDashboard"
-            class="com.training.action.CustomerDashboardAction">
-            <result>/customer.jsp</result>
-        </action>
+		<!-- Customer Dashboard -->
+		<action name="customerDashboard"
+			class="com.training.action.CustomerDashboardAction">
+			<result name="success">/customer.jsp</result>
+		</action>
 
-    </package>
+	</package>
 
 </struts>

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
+<%@ atglib prefix="s" uri="/struts-tags"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,6 +9,12 @@
 </head>
 <body>
 	<h1>Login Successfullll.</h1>
-	Welcome, <%= request.getAttribute("username")%>
+
+
+	Welcome!
+	<s:property value="username" />
+
+
+
 </body>
 </html>
