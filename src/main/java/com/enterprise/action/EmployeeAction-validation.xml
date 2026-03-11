@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+"-//Apache Struts//XWork Validator 1.0.3//EN"
+"http://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+<validators>
+	<field name="name">
+
+		<field-validator type="requiredstring">
+			<message>Name is required</message>
+		</field-validator>
+
+		<field-validator type="stringlength">
+			<param name="minLength">3</param>
+			<param name="maxLength">30</param>
+			<message>Name must be between 3 and 30 characters</message>
+		</field-validator>
+
+	</field>
+
+	<field name="department">
+
+		<field-validator type="requiredstring">
+			<message>Department is required</message>
+		</field-validator>
+
+	</field>
+
+	<field name="salary">
+
+		<field-validator type="required">
+			<message>Salary is required</message>
+		</field-validator>
+
+		<field-validator type="double">
+			<param name="minInclusive">1000</param>
+			<param name="maxInclusive">1000000</param>
+			<message>Salary must be between 1000 and 1000000</message>
+		</field-validator>
+
+	</field>
+
+</validators>
