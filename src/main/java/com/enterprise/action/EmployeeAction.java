@@ -21,16 +21,12 @@ public class EmployeeAction extends ActionSupport  implements ModelDriven<Employ
 
 	@SkipValidation
 	public String execute() {
-
 		employees = employeeService.getEmployees();
-
 		return SUCCESS;
 	}
-	  public EmployeeAction() {
-	    }
+	  
 
 	public String saveEmployee() {
-
 		System.out.println("In");
 		employeeService.addEmployee(employee);
 		System.out.println("out");

@@ -4,39 +4,49 @@
 
 <struts>
 
-    <constant name="struts.objectFactory" value="spring"/>
+	<constant name="struts.objectFactory" value="spring" />
 
-    <package name="default" namespace="/" extends="struts-default">
+	<package name="default" namespace="/" extends="json-default">
 
-        <!-- Show Add Employee Page -->
-        <action name="employees"
-                class="com.enterprise.action.EmployeeAction"
-                method="showAddEmployeePage">
+		<!-- Show Add Employee Page -->
+		<action name="employees"
+			class="com.enterprise.action.EmployeeAction"
+			method="showAddEmployeePage">
 
-            <result name="success">/add-employee.jsp</result>
+			<result name="success">/add-employee.jsp</result>
 
-        </action>
+		</action>
 
-        <!-- Save Employee -->
-        <action name="saveEmployee"
-                class="com.enterprise.action.EmployeeAction"
-                method="saveEmployee">
+		<!-- Save Employee -->
+		<action name="saveEmployee"
+			class="com.enterprise.action.EmployeeAction" method="saveEmployee">
 
-            <result name="success" type="redirectAction">listEmployees</result>
-            <result name="input">/add-employee.jsp</result>
+			<result name="success" type="redirectAction">listEmployees</result>
+			<result name="input">/add-employee.jsp</result>
 
-        </action>
+		</action>
 
-        <!-- List Employees -->
-        <action name="listEmployees"
-                class="com.enterprise.action.EmployeeAction"
-                method="execute">
+		<!-- List Employees -->
+		<action name="listEmployees"
+			class="com.enterprise.action.EmployeeAction" method="execute">
 
-            <result name="success">/employee-list.jsp</result>
-             <result name="input">/employee-list.jsp</result>
+			<result name="success">/employee-list.jsp</result>
+			<result name="input">/employee-list.jsp</result>
 
-        </action>
+		</action>
 
-    </package>
+		<!-- for fetching json data -->
+	<!-- 	<action name="userJson" class="com.enterprise.action.EmployeeAction" >
+			<result type="json">
+				root
+		</action>
+ -->
+
+	<action name="userJson" class="com.enterprise.action.EmployeeAction">
+			<result  type="json" >
+				<param name="root">employees</param>
+			</result>
+		</action>
+	</package>
 
 </struts>

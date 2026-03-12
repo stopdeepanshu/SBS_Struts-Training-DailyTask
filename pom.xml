@@ -97,5 +97,18 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!--dependecny for ajax-->
+		<dependency>
+			<groupId>org.apache.struts</groupId>
+			<artifactId>struts2-json-plugin</artifactId>
+			<version>2.5.33</version>
+		</dependency>
+		 
+		 <!--for json purpose-->
+		<dependency>
+			<groupId>org.apache.struts</groupId>
+			<artifactId>struts2-json-plugin</artifactId>
+			<version>2.5.33</version>
+		</dependency>
 	</dependencies>
 </project>

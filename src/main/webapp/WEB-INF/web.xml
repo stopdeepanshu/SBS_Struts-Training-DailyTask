@@ -38,5 +38,4 @@
     <welcome-file-list>
         <welcome-file>add-employee.jsp</welcome-file>
     </welcome-file-list>
-
 </web-app>
